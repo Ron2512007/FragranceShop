@@ -4,579 +4,263 @@
   <meta charset="UTF-8">
   <title>ספר פרויקט - Casino Sapir</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #f4f6f9;
-      color: #222;
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
       direction: rtl;
+      color: #222;
+      line-height: 1.7;
     }
 
-    .cover {
-      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
-      color: white;
+    h1 {
       text-align: center;
-      padding: 80px 40px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 6px;
     }
 
-    .cover .casino-icon {
-      font-size: 80px;
-      margin-bottom: 20px;
-    }
-
-    .cover h1 {
-      font-size: 42px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: #e2b96f;
-    }
-
-    .cover h2 {
-      font-size: 22px;
-      font-weight: 300;
+    .subtitle {
+      text-align: center;
+      color: #555;
       margin-bottom: 40px;
-      color: #aac4e0;
+      font-size: 15px;
     }
 
-    .cover .meta {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 12px;
-      padding: 24px 40px;
-      margin-top: 20px;
-    }
-
-    .cover .meta p {
-      font-size: 16px;
-      margin: 6px 0;
-      color: #dce8f5;
-    }
-
-    .cover .meta strong {
-      color: #e2b96f;
-    }
-
-    .page {
-      max-width: 860px;
-      margin: 50px auto;
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      padding: 50px 60px;
-      page-break-after: always;
-    }
-
-    h2.section-title {
-      font-size: 26px;
-      color: #0f3460;
-      border-right: 5px solid #e2b96f;
-      padding-right: 14px;
-      margin-bottom: 24px;
+    h2 {
+      font-size: 20px;
+      border-bottom: 2px solid #333;
+      padding-bottom: 4px;
+      margin-top: 40px;
+      margin-bottom: 14px;
     }
 
     h3 {
-      font-size: 18px;
-      color: #16213e;
-      margin: 22px 0 10px;
+      font-size: 16px;
+      margin-top: 18px;
+      margin-bottom: 6px;
     }
 
     p {
-      line-height: 1.8;
-      font-size: 15px;
-      color: #333;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      padding-right: 22px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      margin-bottom: 4px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 16px 0;
+      margin: 12px 0;
       font-size: 14px;
     }
 
-    th {
-      background: #0f3460;
-      color: white;
-      padding: 10px 14px;
+    th, td {
+      border: 1px solid #bbb;
+      padding: 7px 10px;
       text-align: right;
     }
 
-    td {
-      padding: 9px 14px;
-      border-bottom: 1px solid #e8ecf2;
+    th {
+      background: #eee;
     }
 
-    tr:nth-child(even) td {
-      background: #f7f9fc;
-    }
-
-    .package-box {
-      background: #f0f4ff;
-      border: 1px solid #c5d3f0;
-      border-radius: 8px;
-      padding: 16px 20px;
-      margin: 12px 0;
-      font-family: monospace;
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #e2b96f;
-      color: #1a1a2e;
-      border-radius: 4px;
-      padding: 2px 8px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-left: 6px;
-    }
-
-    .tag.blue {
-      background: #0f3460;
-      color: white;
-    }
-
-    .tag.green {
-      background: #2d6a4f;
-      color: white;
-    }
-
-    .rubric-table th {
-      background: #16213e;
-    }
-
-    .rubric-table td:last-child {
-      text-align: center;
-      font-weight: bold;
-      color: #0f3460;
-    }
-
-    .self-score {
-      font-size: 22px;
-      color: #2d6a4f;
-      font-weight: bold;
-    }
-
-    .highlight {
-      background: #fff8e8;
-      border-right: 4px solid #e2b96f;
-      padding: 12px 16px;
-      border-radius: 4px;
-      margin: 12px 0;
-      font-size: 14px;
-    }
-
-    .code-snippet {
-      background: #1e2233;
-      color: #a8d8a8;
-      font-family: monospace;
+    code {
+      background: #f2f2f2;
+      padding: 1px 5px;
+      border-radius: 3px;
       font-size: 13px;
-      padding: 14px 18px;
-      border-radius: 8px;
-      margin: 10px 0;
-      line-height: 1.7;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    pre {
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      padding: 12px;
+      font-size: 13px;
       direction: ltr;
       text-align: left;
+      border-radius: 4px;
+      overflow-x: auto;
+      margin: 10px 0;
     }
 
-    @media print {
-      .cover { min-height: auto; padding: 60px 40px; }
-      .page { box-shadow: none; margin: 0 auto; }
+    hr {
+      margin: 50px 0;
+      border: none;
+      border-top: 1px solid #ddd;
     }
   </style>
 </head>
 <body>
 
-<!-- ========== שער ========== -->
-<div class="cover">
-  <div class="casino-icon">♠</div>
-  <h1>Casino Sapir</h1>
-  <h2>מערכת ניהול קזינו — ספר פרויקט</h2>
-  <div class="meta">
-    <p><strong>שם הסטודנט:</strong> רון ספרני</p>
-    <p><strong>קורס:</strong> תכנות מונחה עצמים</p>
-    <p><strong>שנה:</strong> 2026</p>
-    <p><strong>שפת תכנות:</strong> Java + MySQL (JDBC)</p>
-    <p><strong>ממשק משתמש:</strong> שורת פקודה (Scanner)</p>
-  </div>
+<h1>Casino Sapir — מערכת ניהול קזינו</h1>
+<div class="subtitle">
+  ספר פרויקט | רון ספרני | קורס תכנות מונחה עצמים | 2026
 </div>
 
-<!-- ========== תיאור המערכת ========== -->
-<div class="page">
-  <h2 class="section-title">1. תיאור המערכת</h2>
+<h2>1. תיאור המערכת</h2>
 
-  <p>
-    המערכת <strong>Casino Sapir</strong> היא מערכת ניהול קזינו מלאה המאפשרת ניהול שחקנים, משחקים, הימורים ועסקאות כספיות.
-    המערכת בנויה בשפת Java ועובדת מול מסד נתונים MySQL בשם <strong>db_management_casino</strong>.
-    הממשק הוא שורת פקודה (Scanner) עם תפריט ראשי ברור המאפשר ניווט בין כל פעולות המערכת.
-  </p>
+<p>
+  הפרויקט הוא מערכת ניהול לקזינו שנקראת Casino Sapir.
+  המערכת עובדת דרך שורת פקודה עם תפריט שממנו אפשר לנהל שחקנים, הימורים, משחקים ועסקאות כספיות.
+  היא מתחברת למסד נתונים MySQL בשם db_management_casino.
+</p>
 
-  <h3>מבנה המחלקות והספריות</h3>
+<p>חילקתי את הפרויקט ל-4 ספריות:</p>
 
-  <div class="package-box">
-    src/<br>
-    ├── <strong>Main.java</strong> — נקודת הכניסה לתוכנית, תפריט ראשי<br>
-    ├── db/<br>
-    │&nbsp;&nbsp;&nbsp;└── <strong>DBConnection.java</strong> — ניהול חיבור למסד הנתונים<br>
-    ├── model/<br>
-    │&nbsp;&nbsp;&nbsp;├── <strong>Player.java</strong> — מחלקת שחקן<br>
-    │&nbsp;&nbsp;&nbsp;├── <strong>Game.java</strong> — מחלקת משחק<br>
-    │&nbsp;&nbsp;&nbsp;├── <strong>Bet.java</strong> — מחלקת הימור<br>
-    │&nbsp;&nbsp;&nbsp;└── <strong>Transaction.java</strong> — מחלקת עסקה כספית<br>
-    ├── dao/<br>
-    │&nbsp;&nbsp;&nbsp;├── <strong>PlayerDAO.java</strong> — פעולות CRUD על שחקנים<br>
-    │&nbsp;&nbsp;&nbsp;├── <strong>GameDAO.java</strong> — שליפת משחקים<br>
-    │&nbsp;&nbsp;&nbsp;├── <strong>BetDAO.java</strong> — הוספה ושליפת הימורים<br>
-    │&nbsp;&nbsp;&nbsp;└── <strong>TransactionDAO.java</strong> — ניהול עסקאות<br>
-    └── reports/<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;└── <strong>ReportManager.java</strong> — כל הדוחות עם Streams ו-Lambda
-  </div>
+<ul>
+  <li><strong>db</strong> — מכיל את DBConnection שאחראי על החיבור למסד הנתונים</li>
+  <li><strong>model</strong> — מחלקות שמייצגות את הנתונים: Player, Game, Bet, Transaction</li>
+  <li><strong>dao</strong> — כל מחלקה כאן אחראית על פעולות מסד הנתונים של ישות אחת</li>
+  <li><strong>reports</strong> — כל הדוחות, עם Streams ו-Lambda</li>
+</ul>
 
-  <h3>תיאור הספריות (Packages)</h3>
-  <table>
-    <tr>
-      <th>ספרייה</th>
-      <th>תפקיד</th>
-    </tr>
-    <tr>
-      <td><code>db</code></td>
-      <td>מכיל את DBConnection — אחראי על יצירת חיבור למסד הנתונים. מרכז את פרטי ההתחברות במקום אחד.</td>
-    </tr>
-    <tr>
-      <td><code>model</code></td>
-      <td>מחלקות המייצגות את הישויות במערכת (Player, Game, Bet, Transaction). כל מחלקה כוללת שדות, קונסטרקטור, getters ו-toString.</td>
-    </tr>
-    <tr>
-      <td><code>dao</code></td>
-      <td>Data Access Objects — כל מחלקה אחראית על פעולות מסד הנתונים של ישות אחת. מפרידה בין לוגיקת DB לבין שאר הקוד.</td>
-    </tr>
-    <tr>
-      <td><code>reports</code></td>
-      <td>מכיל את ReportManager — אחראי על כל הדוחות תוך שימוש ב-Streams ו-Lambda.</td>
-    </tr>
-  </table>
+<p>המחלקה הראשית היא Main.java שמכילה את התפריט ומפעילה את שאר המחלקות.</p>
 
-  <h3>טבלאות מסד הנתונים שבשימוש</h3>
-  <table>
-    <tr>
-      <th>טבלה</th>
-      <th>תיאור</th>
-      <th>קשר</th>
-    </tr>
-    <tr>
-      <td><code>players</code></td>
-      <td>פרטי שחקנים — שם, עיר, יתרה, נקודות</td>
-      <td>ישות ראשית</td>
-    </tr>
-    <tr>
-      <td><code>games</code></td>
-      <td>משחקים — שם, סוג, מינימום/מקסימום הימור</td>
-      <td>ישות ראשית</td>
-    </tr>
-    <tr>
-      <td><code>bets</code></td>
-      <td>הימורים — מקשר שחקן למשחק עם תוצאה וסכום</td>
-      <td>FK → players, games</td>
-    </tr>
-    <tr>
-      <td><code>transactions</code></td>
-      <td>עסקאות כספיות — הפקדה/משיכה לשחקן</td>
-      <td>FK → players</td>
-    </tr>
-  </table>
-</div>
+<h3>מבנה הקבצים:</h3>
+<pre>
+src/
+├── Main.java
+├── db/
+│   └── DBConnection.java
+├── model/
+│   ├── Player.java
+│   ├── Game.java
+│   ├── Bet.java
+│   └── Transaction.java
+├── dao/
+│   ├── PlayerDAO.java
+│   ├── GameDAO.java
+│   ├── BetDAO.java
+│   └── TransactionDAO.java
+└── reports/
+    └── ReportManager.java
+</pre>
 
-<!-- ========== אוספים ========== -->
-<div class="page">
-  <h2 class="section-title">2. אוספים (Collections)</h2>
+<h3>הטבלאות שבשימוש:</h3>
+<table>
+  <tr><th>טבלה</th><th>תיאור</th></tr>
+  <tr><td>players</td><td>פרטי שחקנים — שם, עיר, יתרה, נקודות</td></tr>
+  <tr><td>games</td><td>משחקים — שם, סוג, מינימום ומקסימום הימור</td></tr>
+  <tr><td>bets</td><td>הימורים — מקשר שחקן למשחק עם סכום ותוצאה</td></tr>
+  <tr><td>transactions</td><td>עסקאות כספיות — הפקדה או משיכה של שחקן</td></tr>
+</table>
 
-  <p>השתמשתי בשני סוגי אוספים שונים במערכת:</p>
+<hr>
 
-  <h3><span class="tag">אוסף 1</span> ArrayList</h3>
-  <p>
-    <code>ArrayList&lt;Player&gt;</code>, <code>ArrayList&lt;Game&gt;</code>, <code>ArrayList&lt;Bet&gt;</code>, <code>ArrayList&lt;Transaction&gt;</code>
-  </p>
-  <p>
-    <strong>למה בחרתי ArrayList?</strong><br>
-    כל שליפה ממסד הנתונים מחזירה רשימה של רשומות — ArrayList מתאים כי:
-  </p>
-  <ul style="margin: 8px 0 12px 0; padding-right: 20px; line-height: 2;">
-    <li>מאפשר גישה לפי אינדקס</li>
-    <li>ניתן לעבד אותו עם Streams</li>
-    <li>הגודל דינמי — לא יודעים מראש כמה רשומות יחזרו מה-DB</li>
-  </ul>
+<h2>2. אוספים (Collections)</h2>
 
-  <div class="code-snippet">
-ArrayList&lt;Player&gt; players = playerDAO.getAllPlayers();<br>
-players.stream()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;.filter(p -&gt; p.getBalance() &gt; 500)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;.sorted((a, b) -&gt; Double.compare(b.getBalance(), a.getBalance()))<br>
-&nbsp;&nbsp;&nbsp;&nbsp;.forEach(p -&gt; System.out.println(p));
-  </div>
+<p>השתמשתי בשני סוגי אוספים:</p>
 
-  <h3><span class="tag blue">אוסף 2</span> HashMap</h3>
-  <p>
-    <code>HashMap&lt;Integer, String&gt;</code> — ממפה ID משחק לשם המשחק
-  </p>
-  <p>
-    <strong>למה בחרתי HashMap?</strong><br>
-    מתאים לייצוג מילון / מפתח-ערך:
-  </p>
-  <ul style="margin: 8px 0 12px 0; padding-right: 20px; line-height: 2;">
-    <li>גישה מהירה לפי מפתח (ID)</li>
-    <li>מתאים לתצוגת רשימת משחקים זמינים</li>
-    <li>מדגים שימוש ב-forEach עם Lambda על Map</li>
-  </ul>
+<h3>ArrayList</h3>
+<p>
+  השתמשתי ב-ArrayList כדי לשמור את הנתונים שנשלפים ממסד הנתונים, למשל ArrayList&lt;Player&gt; או ArrayList&lt;Bet&gt;.
+  בחרתי ArrayList כי הגודל של הרשימה לא ידוע מראש, וגם כי אפשר להמיר אותו ל-Stream בקלות כדי לעבד את הנתונים.
+</p>
 
-  <div class="code-snippet">
-HashMap&lt;Integer, String&gt; gameMap = new GameDAO().getGameMap();<br>
-gameMap.forEach((id, name) -&gt; System.out.println(id + " | " + name));
-  </div>
+<h3>HashMap</h3>
+<p>
+  השתמשתי ב-HashMap&lt;Integer, String&gt; כדי לשמור מפתח-ערך של ID משחק לשם המשחק.
+  בחרתי HashMap כי זה מתאים כשצריך לחפש לפי מפתח, ומאפשר להציג את רשימת המשחקים בצורה נוחה.
+  גם בדוחות יצאו Map נוספים מה-Collectors.groupingBy שעזרו לקבץ נתונים.
+</p>
 
-  <div class="highlight">
-    בנוסף, בדוחות השתמשתי ב-<strong>Map&lt;String, Long&gt;</strong> ו-<strong>Map&lt;String, Double&gt;</strong>
-    שנוצרים אוטומטית על ידי <code>Collectors.groupingBy()</code> — לאיסוף ועיבוד נתונים מקובצים.
-  </div>
-</div>
+<hr>
 
-<!-- ========== Streams & Lambda ========== -->
-<div class="page">
-  <h2 class="section-title">3. Streams ו-Lambda</h2>
+<h2>3. Streams ו-Lambda</h2>
 
-  <p>השתמשתי ב-Streams וב-Lambda בעיקר בדוחות (ReportManager) ובתצוגת הנתונים הראשונית.</p>
+<p>השתמשתי ב-Streams ו-Lambda בעיקר בדוחות שב-ReportManager:</p>
 
-  <table>
-    <tr>
-      <th>יכולת</th>
-      <th>שימוש במערכת</th>
-      <th>למה</th>
-    </tr>
-    <tr>
-      <td><code>.filter()</code></td>
-      <td>סינון שחקנים עם יתרה מעל 500, סינון משחקים פעילים</td>
-      <td>להציג רק נתונים רלוונטיים לדוח</td>
-    </tr>
-    <tr>
-      <td><code>.sorted()</code></td>
-      <td>מיון שחקנים לפי יתרה, מיון משחקים לפי מינימום הימור</td>
-      <td>הצגת נתונים בסדר משמעותי</td>
-    </tr>
-    <tr>
-      <td><code>.limit()</code></td>
-      <td>הגבלה ל-5 השחקנים הראשונים בדוח הנקודות</td>
-      <td>דוח "Top 5" קצר וממוקד</td>
-    </tr>
-    <tr>
-      <td><code>.mapToDouble().average()</code></td>
-      <td>חישוב ממוצע יתרת כל השחקנים</td>
-      <td>נתון סטטיסטי לדוח</td>
-    </tr>
-    <tr>
-      <td><code>.mapToDouble().max()</code></td>
-      <td>מציאת ההימור הגבוה ביותר</td>
-      <td>נתון מעניין בדוח הימורים</td>
-    </tr>
-    <tr>
-      <td><code>Collectors.groupingBy()</code></td>
-      <td>קיבוץ הימורים לפי תוצאה (Win/Loss/Draw) ועסקאות לפי סוג</td>
-      <td>ניתוח נתונים מקובץ ללא SQL נוסף</td>
-    </tr>
-    <tr>
-      <td><code>Collectors.counting()</code></td>
-      <td>ספירת הימורים לפי קטגוריה</td>
-      <td>נתון כמותי בדוח</td>
-    </tr>
-    <tr>
-      <td><code>Collectors.summingDouble()</code></td>
-      <td>סכימת סכומי הימורים ועסקאות לפי קטגוריה</td>
-      <td>חישוב סכום כולל לכל קבוצה</td>
-    </tr>
-    <tr>
-      <td><code>.forEach()</code> + Lambda</td>
-      <td>הדפסת כל האוספים</td>
-      <td>במקום לולאת for רגילה — קוד קצר וקריא יותר</td>
-    </tr>
-    <tr>
-      <td><code>Comparator.comparing()</code></td>
-      <td>מיון לפי שדה ספציפי</td>
-      <td>קוד קצר ומובן</td>
-    </tr>
-  </table>
+<ul>
+  <li><strong>filter</strong> — לסנן שחקנים עם יתרה מעל 500, ומשחקים פעילים</li>
+  <li><strong>sorted</strong> — למיין שחקנים לפי יתרה או נקודות, ומשחקים לפי מינימום הימור</li>
+  <li><strong>limit</strong> — כדי לקבל רק 5 שחקנים בדוח ה-Top 5</li>
+  <li><strong>mapToDouble().average()</strong> — לחשב ממוצע יתרת השחקנים</li>
+  <li><strong>mapToDouble().max()</strong> — למצוא את ההימור הגבוה ביותר</li>
+  <li><strong>Collectors.groupingBy</strong> — לקבץ הימורים לפי תוצאה (Win/Loss/Draw) ועסקאות לפי סוג</li>
+  <li><strong>Collectors.counting</strong> — לספור כמה הימורים בכל קטגוריה</li>
+  <li><strong>Collectors.summingDouble</strong> — לסכום סכומים לפי קטגוריה</li>
+  <li><strong>forEach עם Lambda</strong> — להדפיס אוספים בצורה קצרה</li>
+</ul>
 
-  <h3>דוגמה — דוח סיכום הימורים לפי תוצאה</h3>
-  <div class="code-snippet">
-Map&lt;String, Long&gt; countByResult = bets.stream()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;.collect(Collectors.groupingBy(Bet::getResult, Collectors.counting()));<br>
-<br>
-Map&lt;String, Double&gt; totalByResult = bets.stream()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;.collect(Collectors.groupingBy(Bet::getResult,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Collectors.summingDouble(Bet::getBetAmount)));<br>
-<br>
-countByResult.forEach((result, count) -&gt;<br>
-&nbsp;&nbsp;&nbsp;&nbsp;System.out.printf("%-6s | Count: %d | Total: $%.2f%n",<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result, count, totalByResult.getOrDefault(result, 0.0)));
-  </div>
-</div>
+<p>דוגמה מהקוד — קיבוץ הימורים לפי תוצאה:</p>
+<pre>
+Map&lt;String, Long&gt; countByResult = bets.stream()
+    .collect(Collectors.groupingBy(Bet::getResult, Collectors.counting()));
 
-<!-- ========== דוחות ========== -->
-<div class="page">
-  <h2 class="section-title">4. הדוחות במערכת</h2>
+countByResult.forEach((result, count) ->
+    System.out.printf("%-6s | Count: %d%n", result, count));
+</pre>
 
-  <p>המערכת כוללת <strong>5 דוחות</strong> שונים, כולם ממומשים בעזרת Streams ו-Lambda:</p>
+<hr>
 
-  <table>
-    <tr>
-      <th>#</th>
-      <th>שם הדוח</th>
-      <th>תיאור</th>
-      <th>יכולות Stream</th>
-    </tr>
-    <tr>
-      <td>1</td>
-      <td>שחקנים עם יתרה גבוהה</td>
-      <td>מסנן שחקנים עם יתרה מעל $500, ממיין מהגבוה לנמוך, מציג ממוצע יתרה</td>
-      <td>filter, sorted, average</td>
-    </tr>
-    <tr>
-      <td>2</td>
-      <td>סיכום הימורים לפי תוצאה</td>
-      <td>מקבץ הימורים לפי Win/Loss/Draw, מציג כמות וסכום כולל, הימור מקסימלי</td>
-      <td>groupingBy, counting, summingDouble, max</td>
-    </tr>
-    <tr>
-      <td>3</td>
-      <td>Top 5 שחקנים לפי נקודות</td>
-      <td>ממיין שחקנים לפי נקודות, מציג רק 5 הראשונים, מדגיש את המוביל</td>
-      <td>sorted, limit, max</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>דוח משחקים פעילים</td>
-      <td>מסנן משחקים פעילים, ממיין לפי מינימום הימור, סופר לפי סוג (Table/Slot)</td>
-      <td>filter, sorted, count</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>סיכום הפקדות ומשיכות</td>
-      <td>מקבץ עסקאות לפי סוג, מציג סכום כולל, ספירת עסקאות מאושרות</td>
-      <td>groupingBy, summingDouble, filter, count</td>
-    </tr>
-  </table>
-</div>
+<h2>4. הדוחות במערכת</h2>
 
-<!-- ========== קשיים ========== -->
-<div class="page">
-  <h2 class="section-title">5. קשיים וחוויות בקורס</h2>
+<p>המערכת כוללת 5 דוחות:</p>
 
-  <h3>מה היה קשה</h3>
-  <p>
-    הנושא שהיה הכי מאתגר עבורי היה <strong>הבנת Streams ו-Lambda</strong>.
-    בהתחלה לא הבנתי איך לכתוב ביטויי Lambda ומה ההבדל בין פעולות שונות כמו
-    <code>filter</code>, <code>map</code> ו-<code>collect</code>.
-    לאחר תרגול ועבודה על הפרויקט — הבנתי את הלוגיקה ואת היתרונות של הכתיבה הפונקציונלית.
-  </p>
-  <p>
-    קושי נוסף היה <strong>עבודה עם JDBC</strong> — במיוחד ניהול חיבורים נכון, שימוש ב-PreparedStatement
-    למניעת SQL Injection, וטיפול בשגיאות עם try/catch.
-  </p>
-  <p>
-    כמו כן, <strong>חלוקה לספריות (packages)</strong> הייתה חדשה עבורי.
-    בהתחלה שמתי הכל בקובץ אחד, ואחר כך הבנתי כמה חשוב לפצל לפי תחום אחריות.
-  </p>
+<table>
+  <tr><th>#</th><th>שם הדוח</th><th>מה הוא מראה</th></tr>
+  <tr><td>1</td><td>שחקנים עם יתרה גבוהה</td><td>מסנן שחקנים עם יתרה מעל 500, ממיין מהגבוה לנמוך, מציג ממוצע</td></tr>
+  <tr><td>2</td><td>סיכום הימורים לפי תוצאה</td><td>מקבץ לפי Win/Loss/Draw, מציג כמות וסכום, הימור מקסימלי</td></tr>
+  <tr><td>3</td><td>Top 5 שחקנים לפי נקודות</td><td>ממיין לפי נקודות ומגביל ל-5 ראשונים</td></tr>
+  <tr><td>4</td><td>משחקים פעילים</td><td>מסנן פעילים, ממיין לפי מינימום הימור, סופר לפי סוג</td></tr>
+  <tr><td>5</td><td>סיכום עסקאות</td><td>מקבץ לפי הפקדה/משיכה, מציג סכום כולל וספירת מאושרות</td></tr>
+</table>
 
-  <h3>מה כדאי לשמר לשנה הבאה</h3>
-  <ul style="padding-right: 20px; line-height: 2.2; margin: 8px 0;">
-    <li>ההסבר על Streams ו-Lambda — נושא חשוב ומעניין שכדאי להרחיב</li>
-    <li>הדוגמאות המעשיות עם JDBC — עוזרות מאוד להבנה</li>
-    <li>הפרויקט הסופי — מאפשר לשלב את כל מה שלמדנו</li>
-  </ul>
+<hr>
 
-  <h3>מה כדאי לשנות</h3>
-  <ul style="padding-right: 20px; line-height: 2.2; margin: 8px 0;">
-    <li>יותר תרגילים קטנים על Streams לפני הפרויקט הגדול</li>
-    <li>הסבר מוקדם יותר על חלוקה לספריות (packages) ו-DAO pattern</li>
-  </ul>
-</div>
+<h2>5. קשיים וחוויות מהקורס</h2>
 
-<!-- ========== מחוון עצמי ========== -->
-<div class="page">
-  <h2 class="section-title">6. מחוון עצמי</h2>
+<h3>מה היה קשה</h3>
+<p>
+  הדבר שהיה הכי קשה היה להבין Streams ו-Lambda. בהתחלה לא ידעתי מתי להשתמש ב-filter, מתי ב-map ומה בדיוק Collectors.groupingBy עושה. רק אחרי שעבדתי על הפרויקט הבנתי את זה יותר טוב.
+</p>
+<p>
+  גם JDBC היה מאתגר — בעיקר לדעת מתי לסגור חיבורים ואיך לכתוב PreparedStatement נכון.
+</p>
+<p>
+  בהתחלה כתבתי הכל בקובץ אחד כמו ב-main, ואחר כך הייתי צריך לפצל לספריות וזה לקח זמן להסתגל.
+</p>
 
-  <p>הערכה עצמית על פי קריטריוני הבדיקה של המרצה:</p>
+<h3>מה כדאי לשמר</h3>
+<ul>
+  <li>ההסברים על Streams — נושא שימושי מאוד</li>
+  <li>הפרויקט הסופי — מאפשר לשלב את כל מה שלמדנו ביחד</li>
+  <li>הדוגמאות המעשיות עם JDBC</li>
+</ul>
 
-  <table class="rubric-table">
-    <tr>
-      <th>סעיף</th>
-      <th>ציון מקסימלי</th>
-      <th>ציון עצמי</th>
-      <th>הסבר</th>
-    </tr>
-    <tr>
-      <td>פונקציונליות (CRUD)</td>
-      <td style="text-align:center">15</td>
-      <td style="text-align:center" class="self-score">14</td>
-      <td>ממומשות כל הפעולות: Add, Show, Update, Delete (בונוס) עם ולידציה על כל קלט</td>
-    </tr>
-    <tr>
-      <td>עבודה נכונה מול מסד הנתונים</td>
-      <td style="text-align:center">15</td>
-      <td style="text-align:center" class="self-score">14</td>
-      <td>שימוש ב-PreparedStatement, try-with-resources, חיבור מרוכז ב-DBConnection</td>
-    </tr>
-    <tr>
-      <td>ממשק משתמש</td>
-      <td style="text-align:center">15</td>
-      <td style="text-align:center" class="self-score">13</td>
-      <td>תפריט ברור, הודעות שגיאה מובנות, ולידציה על כל שדה, ניווט נוח</td>
-    </tr>
-    <tr>
-      <td>Streams ו-Lambda</td>
-      <td style="text-align:center">15</td>
-      <td style="text-align:center" class="self-score">15</td>
-      <td>שימוש מגוון: filter, sorted, limit, groupingBy, counting, summingDouble, average, max</td>
-    </tr>
-    <tr>
-      <td>איכות קוד ומבנה</td>
-      <td style="text-align:center">15</td>
-      <td style="text-align:center" class="self-score">14</td>
-      <td>חלוקה ל-4 ספריות, שמות ברורים, lowerCamelCase, ללא כפילויות, פונקציות קצרות</td>
-    </tr>
-    <tr>
-      <td>הצגה והגנה</td>
-      <td style="text-align:center">25</td>
-      <td style="text-align:center" class="self-score">—</td>
-      <td>יוערך במפגש ההגנה</td>
-    </tr>
-    <tr>
-      <td>דו"ח הסברים</td>
-      <td style="text-align:center">10</td>
-      <td style="text-align:center" class="self-score">9</td>
-      <td>מכסה את כל הסעיפים הנדרשים בצורה מפורטת</td>
-    </tr>
-    <tr style="background: #f0f4ff; font-weight: bold;">
-      <td>סה"כ (ללא הגנה)</td>
-      <td style="text-align:center">75</td>
-      <td style="text-align:center" class="self-score">79 / 90</td>
-      <td>לא כולל ציון הגנה</td>
-    </tr>
-  </table>
+<h3>מה כדאי לשנות</h3>
+<ul>
+  <li>יותר תרגילים קטנים על Streams לפני הפרויקט</li>
+  <li>הסבר מוקדם יותר על חלוקה לספריות ו-DAO</li>
+</ul>
 
-  <div class="highlight" style="margin-top: 24px;">
-    <strong>הצהרה:</strong> אני מצהיר כי הבנתי את כל חלקי הפרויקט ומסוגל להסביר כל שורת קוד.
-    השתמשתי בכלי AI כעזר בתהליך הלמידה, אך הקוד והבנה הם שלי.
-  </div>
+<hr>
 
-  <p style="margin-top: 30px; text-align: center; color: #888; font-size: 13px;">
-    רון ספרני &nbsp;|&nbsp; Casino Sapir &nbsp;|&nbsp; 2026
-  </p>
-</div>
+<h2>6. מחוון עצמי</h2>
+
+<table>
+  <tr><th>סעיף</th><th>ציון מקסימלי</th><th>ציון עצמי</th></tr>
+  <tr><td>פונקציונליות (CRUD)</td><td>15</td><td>14</td></tr>
+  <tr><td>עבודה נכונה מול מסד נתונים</td><td>15</td><td>14</td></tr>
+  <tr><td>ממשק משתמש</td><td>15</td><td>13</td></tr>
+  <tr><td>Streams ו-Lambda</td><td>15</td><td>15</td></tr>
+  <tr><td>איכות קוד ומבנה</td><td>15</td><td>14</td></tr>
+  <tr><td>הצגה והגנה</td><td>25</td><td>—</td></tr>
+  <tr><td>דו"ח הסברים</td><td>10</td><td>9</td></tr>
+</table>
+
+<p style="margin-top: 30px; font-size: 14px; color: #555;">
+  רון ספרני | Casino Sapir | 2026
+</p>
 
 </body>
 </html>
